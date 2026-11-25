@@ -1,0 +1,6 @@
+---
+import '../styles/global.css';
+const {title='Michael Oswald’s Project Portfolio'}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content="A personal archive of technical and creative projects."/></head><body><div class="shell"><header class="top"><a class="brand" href={`${base}/`}><span class="mark">MO</span><span>MICHAEL OSWALD<br/><small>PROJECT ARCHIVE</small></span></a><nav aria-label="Main navigation"><a href={`${base}/`}>Projects</a><a href={`${base}/about/`}>About</a></nav></header><main><slot/></main><footer><span>MICHAEL OSWALD / PROJECT ARCHIVE</span><span>EST. 2026</span></footer></div></body></html>

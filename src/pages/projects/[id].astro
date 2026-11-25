@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getCollection,render} from 'astro:content';
+export async function getStaticPaths(){return (await getCollection('projects')).map(project=>({params:{id:project.id},props:{project}}));}
+const {project}=Astro.props;const {Content}=await render(project);const {data}=project;const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<Base title={`${data.title} | Michael Oswald`}>
+  <section class="detail">
+    <a class="back" href={`${base}/`}>← PROJECT INDEX</a>
+    <div class="detail-header">
+      <figure>
+        <div class="visual detail-image">
+          <img src={`${base}${data.image}`} alt={data.alt}/>
+          <span class="corner tl"></span><span class="corner br"></span>
+        </div>
+        <figcaption>FIG. 01 / ILLUSTRATIVE PLACEHOLDER — NOT A BUILD PHOTOGRAPH</figcaption>
+      </figure>
+      <div class="detail-intro">
+        <div class="eyebrow">PRJ—{String(data.number).padStart(3,'0')} / {data.category}</div>
+        <h1>{data.title}<span class="period">.</span></h1>
+        <p class="lead">{data.summary}</p>
+      </div>
+    </div>
+    <div class="sectionhead"><h2>01 / Project notes</h2></div>
+    <article class="prose"><Content/></article>
+  </section>
+</Base>
