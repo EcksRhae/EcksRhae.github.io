@@ -1,0 +1,50 @@
+---
+const media = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/fb70`;
+const clips = [
+  { file: 'cnc-routing.mp4', title: 'CNC routing', caption: 'Routing the exterior profile of the clear acrylic side panels.' },
+  { file: 'laser-cutting.mp4', title: 'Laser cutting', caption: 'The lantern and radial pattern on the controller, followed by footage of the laser cutting process.' },
+  { file: 'cut-panels.mp4', title: 'Cut panel inspection', caption: 'Inspection of the routed panels and decorative lantern pattern before finishing.' },
+];
+---
+<section class="fb70-progress" aria-labelledby="fb70-progress-title">
+  <header><p class="eyebrow">Fabrication log · In progress</p><h2 id="fb70-progress-title">La Marzocco FB70 — Custom refurbishment</h2><p>This project explores a custom visual treatment for a commercial espresso machine through clear acrylic panel fabrication, decorative cutouts and the redesign of threaded steam knob caps.</p></header>
+  <h3>Panel fabrication</h3>
+  <p>The 3/8-inch clear acrylic panels were CNC-routed to establish their exterior profiles. A lantern motif with surrounding radial elements was developed for the decorative laser-cut pattern. The cut panels were inspected before edge finishing.</p>
+  <div class="media-grid">
+    {clips.map(clip => <figure><video src={`${media}/${clip.file}`} autoplay muted loop playsinline preload="metadata" controls aria-label={clip.title}></video><figcaption><strong>{clip.title}</strong><span>{clip.caption}</span></figcaption></figure>)}
+  </div>
+  <h3>Manual edge finishing</h3>
+  <p>The CNC-cut profiles retained small tabs and rough edge material. I initially tried a swivel-head deburring tool, but the acrylic appeared more likely to chip or fracture than cut cleanly. I switched to wet sanding with 400-grit abrasive on a flat marble countertop slab and sanded the remaining tabs down to the panel profile.</p>
+  <p>This approach allowed more controlled material removal without forcing a cutting edge into the brittle acrylic. Edge refinement is in progress; final optical polishing and illumination testing have not yet been documented.</p>
+  <div class="photo-grid">
+    {[
+      ['routed-edge.jpg','Rough CNC-cut acrylic edge before finishing.'],
+      ['tab-remnants.jpg','Remaining routing tab and edge burrs.'],
+      ['wet-sanding-setup.jpg','Wet-sanding setup using a marble slab.'],
+      ['sanding-progress.jpg','Panel edge during manual sanding.']
+    ].map(([file, caption]) => <figure><img src={`${media}/${file}`} alt={caption} loading="lazy" /><figcaption>{caption}</figcaption></figure>)}
+  </div>
+  <h3>Steam knob redesign and materials research</h3>
+  <p>Digital caliper measurements established a 38 mm maximum diameter, a 28 mm decorative face and mounting stem, and a 20 mm blind bore. I increased the overall height to 23 mm, adding approximately 2 mm to the original face to provide more material beneath the intended decorative inlay.</p>
+  <p>Material research compared PEEK, PPSU, PEI, PSU, phenolic laminates and PPS against the thermal, moisture and cost requirements of commercial espresso service above 250°F. Black unfilled PPS was selected as the candidate for the knob body. Its exact stock grade, elevated-temperature thread retention and finished-component performance remain to be qualified. A high-temperature epoxy with fine pearl-white mica was selected for the proposed decorative inlay; the knob and inlay have not yet been fabricated.</p>
+  <figure class="knob-model">
+    <model-viewer src={`${media}/pps-knob.glb`} alt="Interactive model of the proposed black PPS steam knob with white lantern logo" camera-controls camera-orbit="35deg 40deg 105%" interaction-prompt="none" shadow-intensity="0.6" exposure="1.1" loading="lazy"></model-viewer>
+    <figcaption><strong>Steam knob — digital design model</strong><span>38 mm diameter × 23 mm height. White lantern inlay concept; not yet fabricated. Drag to rotate.</span></figcaption>
+  </figure>
+</section>
+<style>
+.fb70-progress { max-width: 76rem; margin: 2rem auto; line-height: 1.65; }
+.eyebrow { color: #657f94; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 600; }
+model-viewer { display:block; width:100%; height: min(65vh, 28rem); min-height:18rem; background:#e4e7e9; border-radius:4px; }
+.knob-model { margin-top: 1.5rem; }
+h2 { line-height: 1.2; } h3 { margin-top: 2rem; }
+.media-grid,.photo-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: 1rem; }
+figure { margin: 0; min-width: 0; } video,img { display: block; width: 100%; height: 20rem; object-fit: contain; background: #20262b; border-radius: 4px; }
+figcaption { font-size: .85rem; margin-top: .45rem; } figcaption span { display: block; opacity: .8; }
+@media(prefers-reduced-motion:reduce) { video { scroll-behavior: auto; } }
+</style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js" is:inline></script>
+<script>
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (preference.matches) document.querySelectorAll<HTMLVideoElement>('.fb70-progress video').forEach(v => { v.autoplay = false; v.pause(); });
+</script>

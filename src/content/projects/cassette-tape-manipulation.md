@@ -7,8 +7,6 @@ image: "/images/cassette-tape-manipulation.svg"
 alt: "Illustrative line drawing of Cassette Tape Manipulation, not an actual project photograph"
 ---
 
-Project notes, photographs and audio examples will be added here.
+## Under construction
 
-## Development log
-
-Updates to be added.
+I’m still putting together the documentation for this project. I’ll add more about the experiments, along with photographs and audio examples where available.

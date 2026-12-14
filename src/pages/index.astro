@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import {getCollection} from 'astro:content';
-const projects=(await getCollection('projects')).sort((a,b)=>a.data.number-b.data.number);
+const projects=(await getCollection('projects')).filter(p=>p.id!=='cassette-tape-manipulation').sort((a,b)=>Number(b.id==='intuit-notes')-Number(a.id==='intuit-notes') || a.data.number-b.data.number);
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
 <Base><section class="intro"><div class="eyebrow"><span class="cross">+</span> INDEPENDENT PROJECT ARCHIVE</div><h1>Michael Oswald's<br class="desktop-break"/> Project Portfolio<span class="period">.</span></h1><p>Design, development and experimentation across mechanical systems, electronics and sound.</p></section><section aria-labelledby="index-title"><div class="sectionhead"><h2 id="index-title">01 / Project index</h2><span>{String(projects.length).padStart(2,'0')} ENTRIES</span></div><div class="project-grid">{projects.map(({id,data})=><a class="project" href={`${base}/projects/${id}/`}><div class="visual"><img src={`${base}${data.image}`} alt={data.alt}/><span class="figure">FIG. {String(data.number).padStart(2,'0')}</span><span class="corner tl"></span><span class="corner br"></span></div><div class="project-info"><div class="meta">PRJ—{String(data.number).padStart(3,'0')} <span> / {data.category}</span></div><div class="project-title"><h3>{data.title}</h3><span aria-hidden="true">↗</span></div><p>{data.summary}</p></div></a>)}</div></section></Base>

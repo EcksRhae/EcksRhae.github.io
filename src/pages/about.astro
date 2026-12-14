@@ -1,4 +1,80 @@
 ---
 import Base from '../layouts/Base.astro';
+const skills = [
+  { title: 'Software & computing', text: 'C, Python, Java, assembly, VHDL, Rust coursework, Git, Linux, Windows and macOS. Experience with networking, databases and embedded systems through coursework and personal projects.' },
+  { title: 'UX & visual design', text: 'User interviews, empathy maps, personas, ideation, interface sketches and prototyping in Adobe XD. Adobe Illustrator, InDesign and Photoshop; technical illustration and documentation.' },
+  { title: 'Electronics & instrumentation', text: 'Circuit analysis and design, soldering, Arduino and AVR microcontrollers, oscilloscopes, digital multimeters, microphone construction and electronics repair.' },
+  { title: 'Mechanical design & fabrication', text: 'Fusion 360, OpenSCAD, additive manufacturing, custom sheet-metal bracket design, introductory manual lathe machining, woodworking and power tools.' },
+  { title: 'Audio & production', text: 'Live sound reinforcement, audio editing, restoration and mixing, wireless systems, lighting and video. Pro Tools, REAPER, Logic and iZotope RX.' },
+  { title: 'Operations & leadership', text: 'Client communication, team leadership, event coordination, equipment maintenance, quality control, inventory management and technical troubleshooting.' },
+];
+const jobs = [
+  { title: 'Electronics Repair Apprentice', employer: 'Andy Seitz / The Circuit Rider — Billings, Montana', dates: 'After high school', text: 'Apprenticed with a specialist in the repair of vintage electronic musical instruments, including Hammond organs, Leslie speakers and synthesizers. This experience helped shape my interest in circuit analysis, electronics repair and sound synthesis.' },
+  { title: 'Private Event & Production Manager / Audio Engineer', employer: 'The Pub Station', dates: 'August 2022 – November 2023', text: 'Managed private events, coordinated clients and event teams, and supported audio, lighting and wireless systems. Responsible for resolving technical and operational issues during live events.' },
+  { title: 'Owner / Operator', employer: 'Bród Sound LLC', dates: 'October 2019 – 2023', text: 'Provided live audio services, equipment rental and repair, editing and mixing. Built microphones and cables to suit particular production needs. Previously worked as a freelance audio engineer from October 2015 to October 2019.' },
+  { title: 'Wide Format Print Technician', employer: 'Allegra Marketing', dates: 'August 2018 – March 2020', text: 'Wide-format printing, printer maintenance, sign fabrication, material management, quality control and on-site installation.' },
+  { title: 'Lead Site Technician', employer: 'Springhill Presbyterian Church / Bozeman United Methodist Church', dates: 'January 2016 – November 2020 / May 2021 – September 2022', text: 'Supported sound reinforcement, video recording and playback, lighting control, equipment maintenance and troubleshooting.' },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="About | Michael Oswald"><section class="detail"><div class="eyebrow">02 / ABOUT</div><h1>About this archive<span class="period">.</span></h1><p class="lead">A collection of personal projects spanning mechanical design, electronics and experimental audio.</p><article class="prose"><p>This site is a place to document ideas, development, experiments and finished work.</p></article></section></Base>
+<Base title="About & Skills | Michael Oswald">
+  <section class="detail about-page" aria-labelledby="about-title">
+    <header class="about-intro">
+      <div class="eyebrow">02 / ABOUT & EXPERIENCE</div>
+      <h1 id="about-title">Michael Oswald<span class="period">.</span></h1>
+      <p class="lead">Computer science student with a background in audio engineering, electronics and fabrication.</p>
+      <p class="location">BOZEMAN, MONTANA</p>
+      <nav class="section-nav" aria-label="About page sections"><a href="#story">My story</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+    </header>
+    <section class="about-section" id="story">
+      <h2>My story</h2>
+      <div class="story">
+        <p>My interest in technical work came largely out of music. Out of high school I apprenticed under Andy Seitz, otherwise known as the Circuit Rider, in Billings, Montana. He repaired older electronic instruments, including Hammond organs, Leslie speakers and synthesizers. A teacher had recognized my interest in both music and technical problem solving and helped me find that opportunity.</p>
+        <p>I became particularly interested in synthesis and the circuitry behind it. To afford a modular synthesizer I put together a small electronics lab at home, sourced the components and built a number of the modules myself. I also spent several years working in live audio, first as a freelancer and later through Bród Sound LLC, eventually working in event production and management at The Pub Station.</p>
+        <p>Working in live production meant that a lot of my technical decisions had to account for the people using the equipment, the time available and the practical limitations of a venue. I enjoyed the work of troubleshooting and adapting systems to particular needs, whether that meant building a cable, repairing equipment or working out how to run an event.</p>
+        <p>I returned to university to study computer science and computer engineering. Much of what I work on now is an extension of those earlier interests. I like working on projects where software, electronics and mechanical design intersect, and I am particularly interested in how the interface between a person and a system affects what they can do with it.</p>
+        <p>This portfolio is a collection of those projects. Some are fairly involved technical investigations and some are simply things I wanted to make for myself. I have included the development process, including arrangements that did not work particularly well, because that is often where I learned the most.</p>
+        <a class="text-link" href={`${base}/`}>Explore the projects →</a>
+      </div>
+    </section>
+    <section class="about-section" id="skills">
+      <h2>Skills & technical experience</h2>
+      <div class="skills-grid">
+        {skills.map((skill, i) => <article class="skill"><span class="eyebrow">0{i+1}</span><h3>{skill.title}</h3><p>{skill.text}</p></article>)}
+      </div>
+    </section>
+    <section class="about-section" id="experience">
+      <h2>Selected professional experience</h2>
+      <div class="experience-list">
+        {jobs.map(job => <article class="job"><div class="job-date">{job.dates}</div><div><h3>{job.title}</h3><p class="employer">{job.employer}</p><p>{job.text}</p></div></article>)}
+      </div>
+    </section>
+    <section class="about-section" id="education">
+      <h2>Education</h2>
+      <article class="education"><h3>Montana State University</h3><p class="employer">Bozeman, Montana</p><p>Computer Science (B.S. program), minor in Computer Engineering.</p><p>Previous studies in Music Technology (three semesters).</p></article>
+    </section>
+  </section>
+</Base>
+<style>
+  .about-intro { padding-bottom: 30px; }
+  .about-intro h1 { margin: 12px 0 16px; }
+  .location,.job-date { font: 11px/1.6 var(--mono); color: var(--accent); letter-spacing: .04em; }
+  .location { margin-top: 18px; }
+  .section-nav { display:flex; flex-wrap:wrap; gap: 12px 24px; margin-top: 25px; }
+  .section-nav a,.text-link { color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+  .about-section { border-top: 1px solid var(--line); padding: 28px 0 34px; scroll-margin-top: 20px; }
+  .about-section h2 { font-weight: 500; font-size: 27px; letter-spacing:-.025em; margin: 0 0 20px; }
+  .about-section h3 { font-size: 19px; font-weight: 550; margin: 0 0 8px; line-height:1.35; }
+  .about-section p { color:var(--muted); margin: 0 0 14px; }
+  .story { max-width: 780px; }
+  .skills-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:16px; }
+  .skill { border:1px solid var(--line); background:var(--surface); padding:20px; }
+  .skill h3 { margin-top:8px; }
+  .skill p { margin-bottom:0; font-size:15px; }
+  .job { display:grid; grid-template-columns: minmax(155px, 220px) minmax(0,1fr); gap:24px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .job:last-child { border-bottom:0; }
+  .job-date { padding-top:4px; }
+  .job p:last-child,.education p:last-child { margin-bottom:0; }
+  .about-section .employer { color:var(--accent); margin-bottom:8px; }
+  @media(max-width:700px) { .skills-grid,.job { grid-template-columns:1fr; } .job { gap:7px; } .about-section h2 { font-size:24px; } }
+</style>

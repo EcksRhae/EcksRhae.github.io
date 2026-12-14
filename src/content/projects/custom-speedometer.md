@@ -11,7 +11,7 @@ alt: "Illustrative line drawing of a linear speedometer, not an actual project p
 
 ## 01 / The original concept
 
-I wanted to build a speedometer that would fit the aesthetic of an older motorcycle without necessarily looking like a conventional motorcycle gauge. The idea was to use a linear scale with a physical needle and put some of the detail into the dial itself, much like a mechanical watch.
+I wanted to build a speedometer that would fit the aesthetic of an older motorcycle without necessarily looking like a conventional motorcycle gauge. It still needs to be easy to read at a glance while riding. The idea was to use a linear scale with a physical needle and put some of the detail into the dial itself, much like a mechanical watch.
 
 I also wanted the design to be relatively universal. Both the 1977 CB750 and the 1999 Shadow 600 use mechanical speedometer cables, so I figured it made more sense to work with that input than to develop an entirely new way of measuring speed.
 
@@ -28,14 +28,8 @@ Rather than mechanically adapting the rotation of the cable, I could put a magne
 I considered using an LCD for a bit, but the physical needle was really the point of the project. A small stepper motor seemed like a reasonable way to retain that aspect of the design without having to rely on a mechanical speedometer movement.
 
 <figure class="development-figure">
-<svg viewBox="0 0 640 160" role="img" aria-label="Conceptual signal path from mechanical cable through sensing and control to physical pointer" xmlns="http://www.w3.org/2000/svg">
-<defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7" fill="#9bafbd"/></marker></defs>
-<g fill="#222527" stroke="#59636b"><rect x="12" y="42" width="140" height="70"/><rect x="170" y="42" width="140" height="70"/><rect x="328" y="42" width="140" height="70"/><rect x="486" y="42" width="142" height="70"/></g>
-<g stroke="#9bafbd" fill="none" marker-end="url(#dev-arrow)"><path d="M152 77H168"/><path d="M310 77H326"/><path d="M468 77H484"/></g>
-<g fill="#e7e8e8" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="82" y="72">Mechanical</text><text x="82" y="90">cable</text><text x="240" y="72">Hall-effect</text><text x="240" y="90">sensing</text><text x="398" y="72">Software</text><text x="398" y="90">calibration</text><text x="557" y="72">Motor-driven</text><text x="557" y="90">pointer</text></g>
-<g fill="#9bafbd" font-family="monospace" font-size="10"><text x="12" y="29">INPUT</text><text x="486" y="29">PHYSICAL OUTPUT</text></g>
-</svg>
-<figcaption>FIG. 02 / The shift to electronic measurement with an analog output. Conceptual diagram.</figcaption>
+<img src="../../images/speedometer-sensing.svg" alt="FIG. 02 / Direct cable sensing. No reduction gearbox." style="width:100%;height:auto;display:block;"/>
+<figcaption>FIG. 02 / Direct cable sensing. No reduction gearbox. <a href="../../images/speedometer-sensing.svg" download>Editable SVG</a>.</figcaption>
 </figure>
 
 ## 04 / Packaging the mechanism
@@ -51,12 +45,8 @@ The pitch circumference of a 16-tooth pulley is 32 mm, so with a 124 mm loop the
 I'm also considering a third pulley on an adjustable mount. There may be some benefit to arranging the belt in a triangle if I need more flexibility in where I place the motor, though I'd rather keep it to two pulleys if the packaging works out.
 
 <figure class="development-figure">
-<svg viewBox="0 0 640 260" role="img" aria-label="Conceptual two-pulley belt layout with 46 mm nominal center distance" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#9bafbd" stroke-width="1.5"><rect x="125" y="58" width="390" height="78" rx="39"/><circle cx="164" cy="97" r="32"/><circle cx="476" cy="97" r="32"/><circle cx="164" cy="97" r="8"/><circle cx="476" cy="97" r="8"/><path d="M164 97V190M476 97V190M164 180H476M164 180l9 -4m-9 4l9 4m303 -4l-9 -4m9 4l-9 4"/><path d="M125 145V231M515 145V231M125 222H515M125 222l9 -4m-9 4l9 4m381 -4l-9 -4m9 4l-9 4"/></g>
-<rect x="287" y="45" width="66" height="25" fill="#30363b" stroke="#9bafbd"/><path d="M320 45V19" stroke="#e7e8e8" stroke-width="2"/>
-<g fill="#e7e8e8" font-family="monospace" font-size="13" text-anchor="middle"><text x="320" y="172">46 mm nominal centers</text><text x="320" y="214">~56 mm pulley envelope</text></g><text x="360" y="32" fill="#9bafbd" font-family="monospace" font-size="11">CARRIAGE</text>
-</svg>
-<figcaption>FIG. 03 / Packaging study: nominal two-pulley arrangement. Illustrative, not a manufacturing drawing.</figcaption>
+<img src="../../images/speedometer-pointer.svg" alt="FIG. 03 / Belt-driven pointer, carriage magnet, home sensor and travel limits. Concept diagram; not a manufacturing drawing." style="width:100%;height:auto;display:block;"/>
+<figcaption>FIG. 03 / Belt-driven pointer, carriage magnet, home sensor and travel limits. Concept diagram; not a manufacturing drawing. <a href="../../images/speedometer-pointer.svg" download>Editable SVG</a>.</figcaption>
 </figure>
 
 ## 05 / Pulleys and carriage
@@ -70,7 +60,7 @@ The current model uses 16 teeth, a 2 mm pitch, a 6 mm belt width and a 4 mm shaf
 <figcaption>FIG. 04 / Actual OpenSCAD STL export. Rotate or zoom to inspect the geometry. The model includes a larger outer body than the nominal belt pitch diameter; final fit still needs checking. <a href="../../models/GT2_16T_4mm_pulley.stl" download>Download STL</a>.</figcaption>
 </figure>
 
-For the carriage, I want to keep as little weight on the belt as possible. The belt should determine its position along the scale, with a separate low-friction guide keeping it from rotating. I'm planning on a two-piece clamp with a matching tooth profile so I don't have to modify the belt itself. The carriage will also hold the needle and a small magnet for homing.
+For the carriage, I want to keep as little weight on the belt as possible. The belt should determine its position along the scale, with a separate low-friction guide keeping it from rotating. I'm planning on a two-piece clamp with a matching tooth profile so I don't have to modify the belt itself. The carriage will also hold the needle and a small magnet for homing. I want the magnet captured in the carriage itself, with a stationary Hall sensor positioned so it detects home before the carriage reaches the mechanical stop. From that reference I can track the commanded motor steps and establish the other travel limit in software. This does not independently detect missed steps or the opposite boundary, so I still want physical end stops at both ends. The actual usable travel and sensor spacing will depend on the finished mechanism.
 
 For now I'm working with ABS. I looked at nylon for some of the moving parts, but until I have a mechanism to test I don't see much reason to complicate the printing process. If wear or friction turns out to be an issue, I can change the material for those particular parts.
 
@@ -106,7 +96,9 @@ The power circuit still needs some work. In particular, the proposed 18 V TVS ca
 
 At this point I've narrowed down the main components and the general arrangement of the mechanism. I still need to put the belt and carriage together, establish how well the cable sensing and homing work, and test the calibration against a known speed reference.
 
-I'd like to get the mechanism working reliably before putting much more effort into the enclosure and the actual dial design. The drawings here show the proposed arrangement; the instrument has not yet been validated on the motorcycle.
+I'd like to get the mechanism working reliably before putting much more effort into the enclosure and the actual dial design. The drawings here show the proposed arrangement; the instrument has not yet been validated on the motorcycle. Readability, calibration and resistance to vibration are things I still need to evaluate on a working prototype.
+
+**Tools and methods:** OpenSCAD, Fusion 360, STL modeling, component datasheets, belt geometry calculations and circuit diagrams.
 
 <details class="development-reference">
 <summary>Technical reference / component comparisons and parts list</summary>

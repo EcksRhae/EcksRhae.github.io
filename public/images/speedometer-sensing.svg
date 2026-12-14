@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380">
+<title>Cable rotation detection</title>
+<desc>Direct mechanical cable drives a magnetic rotor past a stationary Hall sensor; no gearbox.</desc>
+<rect width="1000" height="380" fill="#f1f2f2"/>
+<g id="components" stroke="#333c42" stroke-width="2.5" stroke-linejoin="round">
+<path d="M56 184 C105 184 132 200 178 200 L266 200 L266 224 L178 224 C132 224 105 208 56 208Z" fill="#a9b0b4"/>
+<path d="M266 176H315L329 190V234L315 248H266Z" fill="#d4d8da"/>
+<path d="M279 183V241 M290 183V241 M301 183V241 M312 183V241" fill="none" stroke-width="1.5"/>
+<rect x="329" y="204" width="66" height="16" fill="#a9b0b4"/>
+<circle cx="449" cy="212" r="63" fill="#d4d8da"/>
+<circle cx="449" cy="212" r="13" fill="#a9b0b4"/>
+<rect x="435" y="150" width="28" height="13" fill="#748e9d"/>
+<rect x="435" y="261" width="28" height="13" fill="#748e9d"/>
+<rect x="424" y="104" width="50" height="29" rx="2" fill="#a9b0b4"/>
+<path d="M436 104V88 M449 104V88 M462 104V88" fill="none"/>
+<path d="M474 118H600V211H629" fill="none"/>
+<path d="M637 229H660V193H685V229H710V193H735V229H760V193H785V229H810" fill="none"/>
+</g>
+<g id="motion" fill="none" stroke="#58798c" stroke-width="3" stroke-linecap="round"><path d="M392 151 A83 83 0 0 0 378 241"/><path d="M368 228L378 241L386 227"/><path d="M811 211H916M905 204L916 211L905 218"/></g>
+<g id="leaders" fill="none" stroke="#737e84" stroke-width="1.5"><path d="M148 268V238L182 215 M297 145V176 M449 296V275 M522 79H485L474 113"/></g>
+<g id="labels" font-family="Arial, sans-serif" fill="#273238" font-size="19"><text x="40" y="40" font-size="25" font-weight="bold">01 / Cable rotation detection</text><text x="56" y="291">Mechanical cable</text><text x="222" y="133">Cable adapter</text><text x="449" y="320" text-anchor="middle">Magnetic rotor</text><text x="532" y="82">Stationary Hall sensor</text><text x="724" y="263" text-anchor="middle">Rotation pulses</text><text x="921" y="184" text-anchor="end">To controller</text><text x="40" y="355" font-size="14" fill="#53616a">DIRECT DRIVE / SOFTWARE CALIBRATION / CONCEPTUAL GEOMETRY</text></g></svg>

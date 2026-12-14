@@ -1,27 +1,141 @@
 ---
 import Base from '../../layouts/Base.astro';
-import {getCollection,render} from 'astro:content';
-export async function getStaticPaths(){return (await getCollection('projects')).map(project=>({params:{id:project.id},props:{project}}));}
-const {project}=Astro.props;const {Content}=await render(project);const {data}=project;const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+import FB70Progress from '../../components/FB70Progress.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(project => ({
+    params: { id: project.id },
+    props: { project }
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { data } = project;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const isShadowPhoto = data.image === '/images/shadow/hero.jpg';
+const isFB70 = project.id === 'la-marzocco-fb70';
 ---
+
 <Base title={`${data.title} | Michael Oswald`}>
   <section class="detail">
+
     <a class="back" href={`${base}/`}>← PROJECT INDEX</a>
-    <div class="detail-header">
+
+    <div class:list={["detail-header", {
+      "photographic-header": isShadowPhoto || isFB70
+    }]}>
+
       <figure>
-        <div class="visual detail-image">
-          <img src={`${base}${data.image}`} alt={data.alt}/>
-          <span class="corner tl"></span><span class="corner br"></span>
-        </div>
-        <figcaption>FIG. 01 / ILLUSTRATIVE PLACEHOLDER — NOT A BUILD PHOTOGRAPH</figcaption>
+        {isShadowPhoto ? (
+          <a
+            class="header-photograph"
+            href={`${base}/images/shadow/outdoor.jpg`}
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full motorcycle photograph"
+          >
+            <img
+              src={`${base}/images/shadow/outdoor.jpg`}
+              alt={data.alt}
+              width="1200"
+              height="1600"
+            />
+          </a>
+        ) : isFB70 ? (
+          <a
+            class="header-photograph"
+            href={`${base}${data.image}`}
+            target="_blank"
+            rel="noopener"
+            aria-label="Open full fabrication photograph"
+          >
+            <img
+              src={`${base}${data.image}`}
+              alt={data.alt}
+            />
+          </a>
+        ) : (
+          <div class="visual detail-image">
+            <img
+              src={`${base}${data.image}`}
+              alt={data.alt}
+            />
+            <span class="corner tl"></span>
+            <span class="corner br"></span>
+          </div>
+        )}
+
+        <figcaption>
+          {isShadowPhoto
+            ? "May 22, 2026 · Project photograph (filename date)"
+            : isFB70
+              ? "FIG. 01 / Acrylic panel edge finishing"
+              : "FIG. 01 / ILLUSTRATIVE PLACEHOLDER — NOT A BUILD PHOTOGRAPH"}
+        </figcaption>
       </figure>
+
       <div class="detail-intro">
-        <div class="eyebrow">PRJ—{String(data.number).padStart(3,'0')} / {data.category}</div>
-        <h1>{data.title}<span class="period">.</span></h1>
+        <div class="eyebrow">
+          PRJ—{String(data.number).padStart(3, '0')} / {data.category}
+        </div>
+
+        <h1>
+          {data.title}<span class="period">.</span>
+        </h1>
+
         <p class="lead">{data.summary}</p>
       </div>
+
     </div>
-    <div class="sectionhead"><h2>01 / Project notes</h2></div>
-    <article class="prose"><Content/></article>
+
+    <div class="sectionhead">
+      <h2>01 / Project notes</h2>
+    </div>
+
+    <article class="prose">
+      <Content/>
+      {isFB70 && <FB70Progress/>}
+    </article>
+
   </section>
 </Base>
+
+<style>
+  .photographic-header {
+    grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+  }
+
+  .header-photograph {
+    display: block;
+  }
+
+  .header-photograph img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+  }
+
+  .photographic-header figcaption {
+    font-family: var(--sans);
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .photographic-header {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .photographic-header figure {
+      width: 100%;
+      max-width: 390px;
+    }
+  }
+</style>
